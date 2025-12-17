@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบส่งข้อความหาเพื่อน</title>
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body { font-family: 'Kanit', sans-serif; text-align: center; padding: 20px; background-color: #f5f5f5; }
+        .btn {
+            background-color: #06C755; color: white; border: none; padding: 15px 30px;
+            font-size: 18px; border-radius: 8px; cursor: pointer; width: 100%; max-width: 300px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .btn:hover { background-color: #05b34d; transform: translateY(-2px); }
+        .status { margin-top: 20px; color: #666; font-size: 14px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>📢 ส่งข้อความหาเพื่อน</h2>
+        <p>กดปุ่มด้านล่างเพื่อเลือกเพื่อนที่จะส่งข้อความ</p>
+        <button id="shareBtn" class="btn">เลือกเพื่อนเพื่อส่งข้อความ</button>
+        <div id="status" class="status">กำลังโหลด...</div>
+    </div>
+
+    <script>
+        // ⚠️ ใส่ LIFF ID ของคุณตรงนี้
+        const MY_LIFF_ID = "2008709038-F2lsnaXz"; 
+
+        async function main() {
+            try {
+                await liff.init({ liffId: MY_LIFF_ID });
+                
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+
+                document.getElementById('status').innerText = "พร้อมใช้งาน (Login แล้ว)";
+                
+                // เมื่อกดปุ่ม
+                document.getElementById('shareBtn').addEventListener('click', sendShare);
+
+            } catch (err) {
+                document.getElementById('status').innerText = "Error: " + err.message;
+            }
+        }
+
+        async function sendShare() {
+            if (!liff.isApiAvailable('shareTargetPicker')) {
+                alert("อุปกรณ์นี้ไม่รองรับ ShareTargetPicker กรุณาเปิดในแอป LINE");
+                return;
+            }
+
+            try {
+                // 📦 กำหนดข้อความที่จะส่ง (แก้ไขตรงนี้ได้)
+                const result = await liff.shareTargetPicker([
+    {
+      "type": "flex",
+      "altText": "📣 ประกาศแจ้งวันหยุดปีใหม่ (คลินิกการเงิน)",
+      "contents": {
+        "type": "bubble",
+        "size": "giga",
+        "header": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "ประกาศวันหยุดปีใหม่",
+              "weight": "bold",
+              "color": "#FFFFFF",
+              "size": "xl"
+            },
+            {
+              "type": "text",
+              "text": "ทีมคลินิกการเงิน (Nexia ASV Advisory)",
+              "color": "#FFFFFF",
+              "size": "xs",
+              "margin": "sm"
+            }
+          ],
+          "backgroundColor": "#06C755",
+          "paddingTop": "20px",
+          "paddingAll": "20px",
+          "paddingBottom": "20px"
+        },
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "contents": [
+            {
+              "type": "text",
+              "text": "เรียน ภาคีร่วมดำเนินงานของ กสศ. ทุกท่าน",
+              "weight": "bold",
+              "size": "sm",
+              "wrap": true
+            },
+            {
+              "type": "separator",
+              "margin": "lg"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "margin": "lg",
+              "spacing": "sm",
+              "contents": [
+                {
+                  "type": "box",
+                  "layout": "baseline",
+                  "spacing": "sm",
+                  "contents": [
+                    {
+                      "type": "text",
+                      "text": "ปิดทำการ",
+                      "color": "#aaaaaa",
+                      "size": "sm",
+                      "flex": 2
+                    },
+                    {
+                      "type": "text",
+                      "text": "27 ธ.ค. 68 - 4 ม.ค. 69",
+                      "wrap": true,
+                      "color": "#666666",
+                      "size": "sm",
+                      "flex": 4,
+                      "weight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": "baseline",
+                  "spacing": "sm",
+                  "contents": [
+                    {
+                      "type": "text",
+                      "text": "เปิดปกติ",
+                      "color": "#aaaaaa",
+                      "size": "sm",
+                      "flex": 2
+                    },
+                    {
+                      "type": "text",
+                      "text": "จันทร์ที่ 5 ม.ค. 69",
+                      "wrap": true,
+                      "color": "#666666",
+                      "size": "sm",
+                      "flex": 4,
+                      "weight": "bold"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "separator",
+              "margin": "lg"
+            },
+            {
+              "type": "text",
+              "text": "⚠️ กำหนดการส่งเอกสาร",
+              "weight": "bold",
+              "size": "sm",
+              "margin": "lg",
+              "color": "#FF334B"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "margin": "md",
+              "spacing": "sm",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "• สอบถามทั่วไป: ภายใน 26 ธ.ค. 68",
+                  "size": "xs",
+                  "color": "#555555"
+                },
+                {
+                  "type": "text",
+                  "text": "• เอกสารเร่งด่วน: ภายใน 23 ธ.ค. 68",
+                  "size": "xs",
+                  "color": "#FF0000",
+                  "weight": "bold"
+                }
+              ]
+            },
+            {
+              "type": "separator",
+              "margin": "lg"
+            },
+            {
+              "type": "text",
+              "text": "ในวาระดิถีขึ้นปีใหม่ 2569 นี้ ขออาราธนาคุณพระศรีรัตนตรัย ดลบันดาลให้ท่านและครอบครัว ประสบแต่ความสุข ความเจริญตลอดปีครับ/ค่ะ",
+              "wrap": true,
+              "size": "xs",
+              "margin": "lg",
+              "color": "#888888",
+              "align": "center"
+            }
+          ]
+        }
+      }
+    }
+]);
+
+                if (result) {
+                    alert("✅ ส่งข้อความสำเร็จ!");
+                    liff.closeWindow(); // ปิดหน้าต่างเมื่อส่งเสร็จ
+                } else {
+                    document.getElementById('status').innerText = "ผู้ใช้ยกเลิกการส่ง";
+                }
+            } catch (error) {
+                alert("❌ เกิดข้อผิดพลาด: " + error.message);
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
